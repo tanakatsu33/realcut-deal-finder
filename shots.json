@@ -1,0 +1,6 @@
+[
+  { "file": "1-home.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "2-deal.jpg", "path": "#/deal/samsung-s84h-oled-65", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "3-home-phone.jpg", "path": "#/", "viewport": { "width": 390, "height": 844 } },
+  { "file": "4-top-deals.jpg", "path": "#/?sort=percent", "viewport": { "width": 1280, "height": 800 } }
+]

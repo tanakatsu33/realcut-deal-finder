@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RealCut — Black Friday deals, every price checked by hand</title>
+  <meta name="description" content="RealCut lists real Black Friday deals, each price checked by hand on Friday, November 27, 2026, with an honest signal of whether the cut is really a deal.">
+  <meta name="theme-color" content="#0b0d12">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to deals</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#/" aria-label="RealCut home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M9 22 23 10"/></svg>
+        <span class="brand-name">Real<span>Cut</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Site">
+        <a href="#/">Deals</a>
+        <a href="#how-we-judge">How we judge</a>
+      </nav>
+    </div>
+    <div class="wrap hero">
+      <p class="hero-kicker">Black Friday 2026</p>
+      <h1 class="hero-title">Real cuts, not fake markdowns.</h1>
+      <p class="hero-line">
+        <svg class="icon-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        Every price checked by hand on <time datetime="2026-11-27">Fri, Nov 27, 2026</time>
+      </p>
+      <dl class="hero-stats" id="hero-stats"></dl>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="grid-view" class="wrap" aria-labelledby="deals-heading">
+      <h2 id="deals-heading" class="visually-hidden">Deals</h2>
+      <form class="toolbar" id="filters" role="search" aria-label="Search and filter deals">
+        <div class="toolbar-top">
+          <div class="field field-search">
+            <label for="q">Search deals</label>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="q" name="q" type="search" placeholder="Try “OLED”, “Apple” or “laptop”" autocomplete="off">
+            </div>
+          </div>
+          <div class="field">
+            <label for="store">Store</label>
+            <select id="store" name="store"></select>
+          </div>
+          <div class="field">
+            <label for="sort">Sort by</label>
+            <select id="sort" name="sort">
+              <option value="saving">Biggest saving</option>
+              <option value="percent">Biggest % off</option>
+              <option value="price">Lowest price</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar-bottom">
+          <fieldset class="chips" id="category-group">
+            <legend>Category</legend>
+          </fieldset>
+          <fieldset class="chips segmented" id="discount-group">
+            <legend>Minimum discount</legend>
+            <label class="chip"><input type="radio" name="min" value="0" checked><span>All</span></label>
+            <label class="chip"><input type="radio" name="min" value="20"><span>20%+</span></label>
+            <label class="chip"><input type="radio" name="min" value="40"><span>40%+</span></label>
+          </fieldset>
+        </div>
+      </form>
+
+      <div class="results-bar">
+        <p id="result-count" class="result-count" role="status" aria-live="polite"></p>
+        <button type="button" id="reset" class="link-button" hidden>Clear filters</button>
+      </div>
+
+      <ul id="deal-grid" class="deal-grid" aria-label="Deals"></ul>
+      <div id="empty" class="empty" hidden>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="13"/><path d="m31 31 10 10M16 21h10"/></svg>
+        <h3>No deals match that — yet.</h3>
+        <p>We only list prices we checked ourselves, so the shelf is short. Try a broader search or a lower minimum discount.</p>
+        <button type="button" class="button" id="empty-reset">Show all deals</button>
+      </div>
+    </section>
+
+    <section id="detail-view" class="wrap" hidden aria-label="Deal details"></section>
+
+    <section id="how-we-judge" class="wrap judge" aria-labelledby="judge-heading">
+      <h2 id="judge-heading">How we judge</h2>
+      <p class="judge-lede">Every deal carries a signal. It is computed from the numbers you see, and the reasoning behind it is shown on every card.</p>
+      <ol class="judge-grid">
+        <li class="judge-card signal-real">
+          <span class="signal"><span class="signal-dot" aria-hidden="true"></span>Real deal</span>
+          <p>A record low, or at least 30% off. We only claim a record low where price trackers or the deals press reported one.</p>
+        </li>
+        <li class="judge-card signal-good">
+          <span class="signal"><span class="signal-dot" aria-hidden="true"></span>Good deal</span>
+          <p>15–29% off — a genuine cut worth taking, or a smaller cut whose note explains the extra value (like a bundle that includes a free game).</p>
+        </li>
+        <li class="judge-card signal-modest">
+          <span class="signal"><span class="signal-dot" aria-hidden="true"></span>Modest cut</span>
+          <p>Under 15% off. Real, but small — we label it as small rather than dress it up.</p>
+        </li>
+      </ol>
+      <p class="judge-fine">Percentages are computed against the usual price the store itself shows, rounded to the nearest whole percent. Each price was read on Fri, Nov 27, 2026, at the store linked on the card.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p><strong>RealCut</strong> · Prices were checked by hand on <time datetime="2026-11-27">Nov 27, 2026</time> and can change at any time — confirm the price at the store before you buy.</p>
+      <p class="footer-small">Store names belong to their owners. RealCut is independent and not affiliated with any store listed.</p>
+    </div>
+  </footer>
+</body>
+</html>
