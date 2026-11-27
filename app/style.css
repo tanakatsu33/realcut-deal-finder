@@ -351,7 +351,10 @@ input[type="search"]:focus-visible, select:focus-visible { outline-offset: 1px; 
 }
 
 @media (max-width: 820px) {
-  .toolbar-top { grid-template-columns: 1fr 1fr; }
+  /* minmax(0, …) tracks let the panel and its selects shrink to the viewport instead of growing to their content. */
+  .toolbar { grid-template-columns: minmax(0, 1fr); }
+  .toolbar > * { min-width: 0; }
+  .toolbar-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .field-search { grid-column: 1 / -1; }
   .detail { grid-template-columns: 1fr; }
   .tile-detail { min-height: 220px; border-right: 0; border-bottom: 1px solid var(--line); }
@@ -385,6 +388,7 @@ input[type="search"]:focus-visible, select:focus-visible { outline-offset: 1px; 
   .chips legend { float: left; width: auto; margin: 0 10px 0 0; line-height: 34px; }
   #category-group { overflow-x: auto; scrollbar-width: none; margin-right: -12px; padding-right: 12px; }
   #category-group::-webkit-scrollbar { display: none; }
+  #discount-group { flex-wrap: wrap; row-gap: 6px; }
   #category-group legend { position: sticky; left: 0; z-index: 1; background: var(--surface); padding-right: 6px; }
   .chip span { height: 34px; padding: 0 12px; font-size: .86rem; }
   .results-bar { margin: 12px 2px 10px; }
