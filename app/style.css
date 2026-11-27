@@ -386,7 +386,8 @@ input[type="search"]:focus-visible, select:focus-visible { outline-offset: 1px; 
   /* Legends sit inline beside their chips: same labels, one row per group. */
   .chips { flex-wrap: nowrap; align-items: center; }
   .chips legend { float: left; width: auto; margin: 0 10px 0 0; line-height: 34px; }
-  #category-group { overflow-x: auto; scrollbar-width: none; margin-right: -12px; padding-right: 12px; }
+  /* A definite width (100% + the 12px bleed) stops the fieldset sizing to its chip row; the chips then scroll inside it. */
+  #category-group { width: calc(100% + 12px); overflow-x: auto; scrollbar-width: none; margin-right: -12px; padding-right: 12px; }
   #category-group::-webkit-scrollbar { display: none; }
   #discount-group { flex-wrap: wrap; row-gap: 6px; }
   #category-group legend { position: sticky; left: 0; z-index: 1; background: var(--surface); padding-right: 6px; }
